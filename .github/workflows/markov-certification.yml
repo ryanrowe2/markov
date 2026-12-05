@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.10', '3.11']
+        python: ['3.11', '3.12']
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -27,7 +27,7 @@ jobs:
       - name: Verify unchanged original research
         run: |
           set -euo pipefail
-          python -m pip install --require-hashes -r requirements-repro-py${{ matrix.python == '3.10' && '310' || '311' }}.txt
+          python -m pip install --require-hashes -r requirements-repro-py${{ matrix.python == '3.11' && '311' || '312' }}.txt
           python -m coverage run --branch --source=scripts --omit=scripts/cleanup_merged_branches.py,scripts/generate_portable_lock.py -m pytest tests -q
           python -m coverage report --fail-under=88
           python -m coverage json -o coverage-summary.json
@@ -81,7 +81,8 @@ jobs:
           set -euo pipefail
           git merge-base --is-ancestor 95e96385c4aa5f9b6b35908055f17fc31ed5638f HEAD
           test "$(git rev-parse 95e96385c4aa5f9b6b35908055f17fc31ed5638f^{tree})" = 929eee2f7f03ee61008121c2965c5e4b0820733b
-          git diff --exit-code 95e96385c4aa5f9b6b35908055f17fc31ed5638f HEAD -- scripts tests data/raw LICENSE requirements-repro-py310.txt requirements-repro-py311.txt docs/expected_walk_forward.json docs/expected_walk_forward_folds.json docs/source_data_manifest.json docs/upstream_source_manifest.json .github/workflows/python-checks.yml
+          git diff --exit-code 95e96385c4aa5f9b6b35908055f17fc31ed5638f HEAD -- scripts tests data/raw LICENSE requirements-repro-py310.txt requirements-repro-py311.txt docs/expected_walk_forward.json docs/expected_walk_forward_folds.json docs/source_data_manifest.json docs/upstream_source_manifest.json
+          echo '044b9d2859bf6dfa83eb40620483033fcfab808180708823964a3f3162d8cad7  .github/workflows/python-checks.yml' | sha256sum -c -
           python - <<'PY'
           import subprocess
           from pathlib import Path

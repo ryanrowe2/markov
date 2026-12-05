@@ -4,7 +4,7 @@ This guide documents the reproducible Bayesian-network, HMM, and Q-learning expe
 
 ## Environment
 
-Use Python 3.10, 3.11, or 3.12 from the repository root:
+Use Python 3.11 or 3.12 from the repository root:
 
 ```bash
 python -m venv .venv
@@ -25,7 +25,8 @@ For Windows Server 2025 x86_64 and macOS 15 ARM64 on Python 3.12, use
 `python -m pip install --require-hashes --only-binary=:all: -r <matching-file>`.
 The native lockfiles were generated on their respective operating systems and
 validated by independent clean-environment installations and regression tests.
-The normal requirements files retain broader version compatibility.
+For Linux Python 3.11, use `requirements-repro-py311.txt` with `python -m pip install --require-hashes -r requirements-repro-py311.txt`.
+The Python 3.10 lock (`requirements-repro-py310.txt`) is retained byte-for-byte as historical evidence of the earlier certification; it is no longer an active installation environment.
 
 The combined historical source is `data/raw/all_stocks_2006-01-01_to_2018-01-01.csv`, containing daily OHLCV observations and ticker identifiers.
 
@@ -457,7 +458,7 @@ python -m scripts.refresh_notebooks
 ```
 
 The saved notebook results are certified against the pinned **Python 3.12 /
-Ubuntu 24.04** environment. The 3.10 and 3.11 checks certify source code,
+Ubuntu 24.04** environment. The 3.11 checks certify source code,
 regression tests, lint, and formatting, but not byte-for-byte notebook output.
 
 `python -m scripts.refresh_notebooks --check` reruns the notebooks without modifying them. The in-process runner captures stdout, stderr, explicit `display()` calls, final-expression results (including rich MIME representations), and Matplotlib PNGs in their execution order. It compares saved output order and text exactly, fully decodes saved PNGs, and detects both broad and localized changes to generated charts. Jupyter's `%matplotlib inline` directive is removed only when it is an actual standalone magic command, never when it appears inside a string. Python future-import compiler flags persist from one cell to the next.
