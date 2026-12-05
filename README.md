@@ -149,7 +149,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Initial preparation runs th
 
 ## Testing and reproducibility
 
-The research suite contains 555 regression tests, with 90.3% branch-aware coverage in the published certification. Research tests passed on Linux with Python 3.10–3.12, Windows and macOS. The application has separate API, security and browser tests.
+The research suite contains 555 regression tests, with 90.3% branch-aware coverage in the published certification. The research suite runs on Python 3.11 and 3.12. Previous certification also included Python 3.10, Windows and macOS. The Python 3.10 lock is retained as historical evidence, not for current installation. The application has separate API, security and browser tests.
 
 ```bash
 python -m scripts.verify_source_data
